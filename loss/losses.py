@@ -17,8 +17,8 @@ class CCL(nn.Module):
 
     def forward(self, pred, target):
         # 分离 HVI 通道
-        i_pred, h_pred, v_pred = pred[:, 0, :, :], pred[:, 1, :, :], pred[:, 2, :, :]
-        i_target, h_target, v_target = target[:, 0, :, :], target[:, 1, :, :], target[:, 2, :, :]
+        i_pred, h_pred, v_pred = pred[:, 2, :, :], pred[:, 0, :, :], pred[:, 1, :, :]
+        i_target, h_target, v_target = target[:, 2, :, :], target[:, 0, :, :], target[:, 1, :, :]
 
         #通道独立损失
         loss_i = mse_loss(i_pred, i_target) 
